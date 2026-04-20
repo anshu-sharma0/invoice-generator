@@ -1,3 +1,9 @@
+import { notFound } from "next/navigation";
+
+import { auth } from "@/auth";
+import { InvoiceDetailsView } from "@/components/invoices/invoice-details-view";
+import { getSerializedInvoiceForUser } from "@/lib/invoices/data";
+
 interface InvoiceDetailsPageProps {
   params: Promise<{
     id: string;
@@ -5,17 +11,19 @@ interface InvoiceDetailsPageProps {
 }
 
 export default async function InvoiceDetailsPage({ params }: InvoiceDetailsPageProps) {
+  const session = await auth();
   const { id } = await params;
+  const userId = session?.user?.id;
 
-  return (
-    <section className="rounded-3xl border border-dashed border-orange-200 bg-white p-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.24em] text-orange-600">
-        Invoice details
-      </p>
-      <h1 className="mt-2 text-2xl font-semibold text-slate-950">Invoice {id}</h1>
-      <p className="mt-2 text-sm leading-6 text-slate-600">
-        This protected detail page is ready for the backend invoice fetch in the API step.
-      </p>
-    </section>
-  );
+  if (!userId) {
+    notFound();
+  }
+
+  const invoice = await getSerializedInvoiceForUser(userId, id);
+
+  if (!invoice) {
+    notFound();
+  }
+
+  return <InvoiceDetailsView invoice={invoice} />;
 }
