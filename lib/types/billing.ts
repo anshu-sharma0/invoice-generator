@@ -41,6 +41,12 @@ export interface BillingUser {
   image?: string;
   emailVerified?: Date | null;
   passwordHash?: string | null;
+  pricingDefaults?: {
+    goldRate: number;
+    makingCharges: number;
+    wastageCost: number;
+    gstPercent: number;
+  };
   createdAt: Date;
   updatedAt: Date;
 }

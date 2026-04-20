@@ -1,5 +1,6 @@
 import type { PaginatedResponse } from "@/lib/api/pagination";
 import type { CreateInvoiceInput } from "@/lib/types/billing";
+import type { PricingSettings } from "@/lib/settings/pricing";
 
 export interface SerializedInvoiceItem {
   name: string;
@@ -43,3 +44,7 @@ export interface CreateInvoiceResponse {
 
 export type InvoiceListResponse = PaginatedResponse<SerializedInvoice>;
 export type CreateInvoiceRequest = CreateInvoiceInput;
+export type { PricingSettings };
+export interface PricingSettingsResponse {
+  pricingDefaults: PricingSettings;
+}

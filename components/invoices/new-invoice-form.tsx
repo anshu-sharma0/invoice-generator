@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 
@@ -11,31 +11,9 @@ import { InvoiceSummaryCard } from "@/components/invoices/invoice-summary-card";
 import { calculateJewelleryInvoiceTotals } from "@/lib/invoices/calculations";
 import { formatCurrency } from "@/lib/invoices/formatters";
 import type { CreateInvoiceRequest, CreateInvoiceResponse, SerializedInvoice } from "@/lib/types/invoices";
+import type { PricingSettings } from "@/lib/settings/pricing";
 
 interface InvoiceFormValues extends CreateInvoiceRequest {}
-
-const defaultValues: InvoiceFormValues = {
-  client: {
-    name: "",
-    phone: "",
-  },
-  items: [
-    {
-      name: "",
-      description: "",
-      hsnCode: "",
-      quantity: 1,
-      weight: 0,
-    },
-  ],
-  goldRate: 0,
-  makingCharges: 0,
-  wastageCost: 0,
-  gstPercent: 3,
-  notes: "",
-  invoiceNumber: "",
-  invoiceDate: new Date().toISOString().slice(0, 10),
-};
 
 function FieldLabel({ children }: { children: ReactNode }) {
   return <span className="text-sm font-medium text-slate-700">{children}</span>;
@@ -63,10 +41,36 @@ function SectionCard({
   );
 }
 
-export function NewInvoiceForm() {
+export function NewInvoiceForm({ pricingDefaults }: { pricingDefaults: PricingSettings }) {
   const [savedInvoice, setSavedInvoice] = useState<SerializedInvoice | null>(null);
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const defaultValues = useMemo<InvoiceFormValues>(
+    () => ({
+      client: {
+        name: "",
+        phone: "",
+      },
+      items: [
+        {
+          name: "",
+          description: "",
+          hsnCode: "",
+          quantity: 1,
+          weight: 0,
+        },
+      ],
+      goldRate: pricingDefaults?.goldRate ?? 0,
+      makingCharges: pricingDefaults?.makingCharges ?? 0,
+      wastageCost: pricingDefaults?.wastageCost ?? 0,
+      gstPercent: pricingDefaults?.gstPercent ?? 3,
+      notes: "",
+      invoiceNumber: "",
+      invoiceDate: new Date().toISOString().slice(0, 10),
+    }),
+    [pricingDefaults]
+  );
 
   const {
     control,
@@ -78,6 +82,10 @@ export function NewInvoiceForm() {
   } = useForm<InvoiceFormValues>({
     defaultValues,
   });
+
+  useEffect(() => {
+    reset(defaultValues);
+  }, [defaultValues, reset]);
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -290,7 +298,7 @@ export function NewInvoiceForm() {
           </SectionCard>
 
           <SectionCard
-            description="These values are sent to the backend, where all totals are calculated."
+            description="These values are prefilled from admin settings and can still be adjusted for a specific invoice."
             title="Pricing and GST"
           >
             <div className="grid gap-4 md:grid-cols-2">
@@ -343,6 +351,9 @@ export function NewInvoiceForm() {
                 />
               </label>
             </div>
+            <p className="mt-4 rounded-2xl bg-[#fffaf5] px-4 py-3 text-sm text-slate-600">
+              Update global defaults anytime from <Link className="font-semibold text-orange-700 underline-offset-4 hover:underline" href="/settings">admin settings</Link>.
+            </p>
           </SectionCard>
 
           {submitError ? (

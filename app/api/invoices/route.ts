@@ -8,6 +8,7 @@ import { calculateJewelleryInvoiceTotals } from "@/lib/invoices/calculations";
 import { buildInvoiceListFilter } from "@/lib/invoices/queries";
 import { createInvoiceSchema } from "@/lib/invoices/schemas";
 import { serializeInvoice } from "@/lib/invoices/serializers";
+import { getUserPricingSettings } from "@/lib/settings/data";
 import { ClientModel } from "@/models/Client";
 import { InvoiceModel } from "@/models/Invoice";
 
@@ -72,8 +73,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { client, items, goldRate, makingCharges, wastageCost, gstPercent, notes, invoiceDate, invoiceNumber } =
-    parsedBody.data;
+  const userPricingSettings = await getUserPricingSettings(userId);
+  const {
+    client,
+    items,
+    goldRate = userPricingSettings.goldRate,
+    makingCharges = userPricingSettings.makingCharges,
+    wastageCost = userPricingSettings.wastageCost,
+    gstPercent = userPricingSettings.gstPercent,
+    notes,
+    invoiceDate,
+    invoiceNumber,
+  } = parsedBody.data;
 
   const calculations = calculateJewelleryInvoiceTotals({
     items,

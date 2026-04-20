@@ -1,5 +1,33 @@
 import { model, models, Schema, type InferSchemaType, type Model } from "mongoose";
 
+const pricingDefaultsSchema = new Schema(
+  {
+    goldRate: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    makingCharges: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    wastageCost: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    gstPercent: {
+      type: Number,
+      min: 0,
+      default: 3,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
 const userSchema = new Schema(
   {
     name: {
@@ -31,6 +59,15 @@ const userSchema = new Schema(
     passwordHash: {
       type: String,
       default: null,
+    },
+    pricingDefaults: {
+      type: pricingDefaultsSchema,
+      default: () => ({
+        goldRate: 0,
+        makingCharges: 0,
+        wastageCost: 0,
+        gstPercent: 3,
+      }),
     },
   },
   {
