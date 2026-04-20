@@ -7,6 +7,11 @@ const userSchema = new Schema(
       required: true,
       trim: true,
     },
+    phone: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     email: {
       type: String,
       required: true,
@@ -14,15 +19,27 @@ const userSchema = new Schema(
       lowercase: true,
       trim: true,
     },
+    image: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    emailVerified: {
+      type: Date,
+      default: null,
+    },
     passwordHash: {
       type: String,
-      required: true,
+      default: null,
     },
   },
   {
     timestamps: true,
   }
 );
+
+userSchema.index({ email: 1 }, { unique: true });
+userSchema.index({ phone: 1 });
 
 export type UserDocument = InferSchemaType<typeof userSchema>;
 

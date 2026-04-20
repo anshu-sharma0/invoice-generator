@@ -48,6 +48,24 @@ const invoiceSchema = new Schema(
       required: true,
       index: true,
     },
+    clientSnapshot: {
+      name: {
+        type: String,
+        required: true,
+        trim: true,
+      },
+      phone: {
+        type: String,
+        trim: true,
+        default: "",
+      },
+    },
+    searchableClientName: {
+      type: String,
+      required: true,
+      lowercase: true,
+      trim: true,
+    },
     invoiceNumber: {
       type: String,
       trim: true,
@@ -76,6 +94,17 @@ const invoiceSchema = new Schema(
       required: true,
       min: 0,
     },
+    wastageCost: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    gstPercent: {
+      type: Number,
+      required: true,
+      min: 0,
+      default: 3,
+    },
     totalWeight: {
       type: Number,
       required: true,
@@ -87,6 +116,11 @@ const invoiceSchema = new Schema(
       min: 0,
     },
     making: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+    wastage: {
       type: Number,
       required: true,
       min: 0,
@@ -119,6 +153,7 @@ const invoiceSchema = new Schema(
 
 invoiceSchema.index({ userId: 1, createdAt: -1 });
 invoiceSchema.index({ userId: 1, clientId: 1, invoiceDate: -1 });
+invoiceSchema.index({ userId: 1, searchableClientName: 1, invoiceDate: -1 });
 invoiceSchema.index(
   { userId: 1, invoiceNumber: 1 },
   {
@@ -128,6 +163,12 @@ invoiceSchema.index(
     },
   }
 );
+
+invoiceSchema.pre("validate", function setSearchableClientName() {
+  if (this.clientSnapshot?.name) {
+    this.searchableClientName = this.clientSnapshot.name.trim().toLowerCase();
+  }
+});
 
 export type InvoiceDocument = InferSchemaType<typeof invoiceSchema>;
 
