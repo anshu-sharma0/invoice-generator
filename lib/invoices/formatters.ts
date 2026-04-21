@@ -26,3 +26,7 @@ export function buildInvoiceWhatsAppMessage(invoice: SerializedInvoice) {
 
   return lines.join("\n");
 }
+
+export function enquireInvoiceWhatsAppMessage() {
+  return `Hello, I would like to enquire about your Invoice Generator service. Please share the details and onboarding process. Thank you!`;
+}
