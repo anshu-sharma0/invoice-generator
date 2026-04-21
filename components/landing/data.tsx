@@ -30,8 +30,7 @@ export const navItems: NavItem[] = [
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
-  { label: "Sign in", href: "/sign-in" },
-  { label: "Get started", href: "/sign-up", isPrimary: true },
+  { label: "Get started", href: "/sign-in", isPrimary: true },
 ];
 
 export const features: Feature[] = [
@@ -64,17 +63,6 @@ export const features: Feature[] = [
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
         <path d="M4 19V5h16v14M8 9h8M8 13h4" />
         <path d="M12 13v6" />
-      </svg>
-    ),
-  },
-  {
-    title: "Team access",
-    description:
-      "Invite staff, assign roles and approvals, and keep inventory updates secure with role-based access.",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-7 w-7">
-        <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" />
-        <path d="M6 21v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2" />
       </svg>
     ),
   },

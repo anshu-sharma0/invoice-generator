@@ -9,31 +9,37 @@ type FeatureCardProps = {
 
 function FeatureCard({ title, description, icon }: FeatureCardProps): JSX.Element {
   return (
-    <article className="group rounded-3xl border border-orange-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-amber-200 hover:shadow-md">
-      <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-lg shadow-emerald-700/10 transition duration-300 group-hover:bg-emerald-800">
-        {icon}
+    <article className="group relative overflow-hidden rounded-2xl border border-border-primary bg-gradient-card p-8 backdrop-blur-sm transition hover:border-primary-600/50 hover:shadow-lg hover:shadow-primary-600/10">
+      <div className="absolute inset-0 opacity-0 transition group-hover:opacity-100">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary-600/5 to-transparent" />
       </div>
-      <h3 className="text-xl font-semibold text-slate-950">{title}</h3>
-      <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+      <div className="relative space-y-4">
+        <div className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-primary text-text-primary shadow-lg shadow-primary-600/30 transition duration-300 group-hover:shadow-primary-600/50">
+          {icon}
+        </div>
+        <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
+        <p className="text-sm leading-6 text-text-secondary">{description}</p>
+      </div>
     </article>
   );
 }
 
 export function FeaturesSection(): JSX.Element {
   return (
-    <section id="features" className="px-6 py-16 md:px-10 lg:py-20">
-      <div className="mx-auto max-w-7xl">
+    <section id="features" className="relative px-6 py-20 md:px-10 lg:py-28">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary-600/5 to-transparent opacity-50" />
+      <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-amber-700">Our Features</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-            Discover features built for Indian inventory, billing, and growth.
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary-400">Core Features</p>
+          <h2 className="mt-4 text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+            Powerful tools designed for Indian businesses
           </h2>
-          <p className="mt-4 text-base leading-8 text-slate-600">
-            Simple setup, GST-ready billing, and stock control designed to keep your business moving.
+          <p className="mt-4 text-lg leading-8 text-text-secondary">
+            Everything you need for efficient inventory management, GST-compliant billing, and business growth.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <FeatureCard
               key={feature.title}
