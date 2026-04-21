@@ -1,7 +1,35 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
-import Script from "next/script";
+import localFont from "next/font/local";
+
+const geistSans = localFont({
+  src: [
+    {
+      path: "../public/font/Geist-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/font/Geist-Medium.ttf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/font/Geist-SemiBold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../public/font/Geist-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const metadataBaseUrl = process.env.NEXT_PUBLIC_URL ?? "http://localhost:3000";
 
 export const viewport: Viewport = {
   themeColor: "#f97316",
@@ -10,7 +38,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_URL!),
+  metadataBase: new URL(metadataBaseUrl),
   alternates: {
     canonical: "/",
     languages: {
@@ -18,12 +46,12 @@ export const metadata: Metadata = {
     },
   },
   title:
-    "Free Invoice Generator: Create & Send Professional Invoices in Minutes",
+    "Invoice Generator: Create & Send Professional Invoices in Minutes",
   description:
-    "Get paid on time with our free invoice maker. Create professional invoices & get them to clients instantly.",
+    "Get paid on time with our invoice maker. Create professional invoices & get them to clients instantly.",
   keywords: [
     "invoice generator",
-    "free invoice template",
+    "invoice template",
     "invoice maker",
     "online invoice",
     "create invoice",
@@ -31,9 +59,9 @@ export const metadata: Metadata = {
   robots: "index, follow",
   openGraph: {
     title:
-      "Free Invoice Generator: Create & Send Professional Invoices in Minutes",
+      "Invoice Generator: Create & Send Professional Invoices in Minutes",
     description:
-      "Get paid on time with our free invoice maker. Create professional invoices & get them to clients instantly.",
+      "Get paid on time with our invoice maker. Create professional invoices & get them to clients instantly.",
     url: process.env.NEXT_PUBLIC_URL,
     type: "website",
     images: "/og-image.jpeg",
@@ -76,7 +104,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#f97316" />
         <meta name="theme-color" content="#f97316" />
       </head>
-      <body className={`${GeistSans.className}`}>{children}</body>
+      <body className={geistSans.className}>{children}</body>
     </html>
   );
 }

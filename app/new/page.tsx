@@ -1,12 +1,13 @@
-import { NewInvoiceForm } from "@/app/new/component/NewInvoiceForm";
-import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
-const Page = () => (
-  <div className="min-h-screen overflow-y-auto h-full flex items-center md:flex-row flex-col-reverse">
-    <Suspense>
-      <NewInvoiceForm />
-    </Suspense>
-  </div>
-);
+import { auth } from "@/auth";
 
-export default Page;
+export default async function Page() {
+  const session = await auth();
+
+  if (!session?.user) {
+    redirect("/sign-in");
+  }
+
+  redirect("/invoices/new");
+}
